@@ -1,19 +1,12 @@
-const { Sequelize } = require('sequelize');
 require('dotenv').config();
+const { Sequelize } = require('sequelize');
 
-console.log('PASSWORD:', process.env.DB_PASSWORD);
+console.log('DATABASE_URL =', process.env.DATABASE_URL); // 👈 temporal
 
-const sequelize = new Sequelize(
-	process.env.DB_NAME,
-	process.env.DB_USER,
-	process.env.DB_PASSWORD,
-	{
-		host: process.env.DB_HOST,
-		port: process.env.DB_PORT || 5432,
-		dialect: 'postgres',
-		logging: false,
-	},
-);
+const sequelize = new Sequelize(process.env.DATABASE_URL, {
+	dialect: 'postgres',
+	logging: false,
+});
 
 const connectDB = async () => {
 	try {
@@ -21,6 +14,7 @@ const connectDB = async () => {
 		console.log('✅ Database connected');
 	} catch (error) {
 		console.error('❌ Database connection error:', error);
+		process.exit(1);
 	}
 };
 

@@ -1,18 +1,14 @@
+require('dotenv').config();
 const app = require('./app');
-const { sequelize, connectDB } = require('./db');
+const { connectDB } = require('./db');
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-async function startServer() {
-	try {
-		await connectDB();
-		await sequelize.sync();
-		app.listen(PORT, () => {
-			console.log(`✅ Server running on http://localhost:${PORT}`);
-		});
-	} catch (error) {
-		console.error('❌ Error starting server:', error);
-	}
-}
+const start = async () => {
+	await connectDB();
+	app.listen(PORT, () => {
+		console.log(`🚀 Server running on port ${PORT}`);
+	});
+};
 
-startServer();
+start();
